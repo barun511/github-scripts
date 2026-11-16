@@ -73,7 +73,21 @@ waitUntilBookmarkHasMerged bookmark = do
     True -> return ()
     False -> do
       threadDelay $ oneSecond * 5
+      maybeRefreshMergeAttempt bookmark
       waitUntilBookmarkHasMerged bookmark
+
+maybeRefreshMergeAttempt :: String -> IO ()
+maybeRefreshMergeAttempt bookmark = do
+  autoMergeResult <- readCreateProcess (shell $ "gh pr view " ++ bookmark ++ " --json 'autoMergeRequest' --jq '.autoMergeRequest'") ""
+  if length (unpack $ strip $ pack autoMergeResult) > 0
+    then do
+      disableAutoMerge bookmark
+      addToMergeQueue bookmark
+    else
+      pure ()
+
+disableAutoMerge :: String -> IO ()
+disableAutoMerge bookmark = callCommand $ "gh pr merge " ++ bookmark ++ " --disable-auto"
 
 hasBookmarkMerged :: String -> IO Bool
 hasBookmarkMerged bookmark = do
