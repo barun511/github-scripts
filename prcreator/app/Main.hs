@@ -34,7 +34,7 @@ createPullRequest previousBookmark currentBookmark = do
   return ()
 
 makePRCreationOptions :: PullRequest -> String
-makePRCreationOptions pullRequest = " --body " ++ "\"" ++ (constructBodyFromPreviousPullRequest pullRequest) ++ "\""
+makePRCreationOptions pullRequest = " --label \"disable-auto-merge-master\" --body " ++ "\"" ++ (constructBodyFromPreviousPullRequest pullRequest) ++ "\""
 
 constructBodyFromPreviousPullRequest :: PullRequest -> String
 constructBodyFromPreviousPullRequest previousPullRequest = do
