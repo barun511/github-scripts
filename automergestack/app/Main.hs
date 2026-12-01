@@ -127,7 +127,7 @@ areChecksPassingForBookmark bookmark = do
     1 -> pure False
     _ -> do
       putStrLn $ "Checks for bookmark " ++ bookmark ++ ":" ++ (show $ init checksArray)
-      return $ all (\x -> x == "pass") $ init checksArray
+      return $ all (\x -> x == "pass" || x == "skipping") $ init checksArray
 
 getOrderedBookmarksForRevset :: String -> IO [String]
 getOrderedBookmarksForRevset revset = do
